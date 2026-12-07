@@ -11,7 +11,7 @@ Thanks for helping make this guide better! It's written for students and young e
 
 1. **Fork** this repository (the **Fork** button at the top right), or click the pencil icon on `pro-enough-sensing-devices-guide.md` to edit it right in your browser; GitHub makes the fork for you.
 2. **Edit only `pro-enough-sensing-devices-guide.md`.** The `.html` and `.pdf` are generated from it, and the maintainer rebuilds them after merging, so please don't edit or commit them.
-3. **One topic per PR.** "Fix the subnetting example in §11" is easy to review; "assorted changes" isn't.
+3. **One topic per PR.** "Fix the worked example in §12" is easy to review; "assorted changes" isn't.
 4. **Explain the why** in the PR description. For a factual correction, link a source (official docs, a spec, a release note).
 5. Open the pull request against `main`. The maintainer reviews every change; nothing reaches `main` without a pull request.
 

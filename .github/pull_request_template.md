@@ -1,6 +1,6 @@
 ## What does this change?
 
-<!-- One or two sentences. Which section(s)? e.g. "Fixes the CIDR example in §11." -->
+<!-- One or two sentences. Which section(s)? e.g. "Fixes the worked example in §12." -->
 
 ## Why?
 
