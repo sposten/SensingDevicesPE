@@ -1,0 +1,5 @@
+__pycache__/
+code/host/calib.json
+code/host/scan.svg
+code/host/fused.svg
+.DS_Store

@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="468pt" height="172.8pt" viewBox="0 0 468 172.8" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-06T23:01:04.800293</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 172.8 
+L 468 172.8 
+L 468 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="line2d_1">
+    <path d="M 10.8 125.34 
+L 152.4 125.34 
+" clip-path="url(#p133d5cc119)" style="fill: none; stroke: #0f172a; stroke-width: 2; stroke-linecap: square"/>
+   </g>
+   <g id="patch_2">
+    <path d="M 40.148035 56.253391 
+Q 60.359157 89.938595 79.995055 122.665092 
+" style="fill: none; stroke: #dc2626; stroke-linecap: round"/>
+    <path d="M 79.652058 118.206129 
+L 79.995055 122.665092 
+L 76.222086 120.264112 
+" style="fill: none; stroke: #dc2626; stroke-linecap: round"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 82.628035 123.626609 
+Q 102.839157 89.941405 122.475055 57.214908 
+" style="fill: none; stroke: #2563eb; stroke-linecap: round"/>
+    <path d="M 118.702086 59.615888 
+L 122.475055 57.214908 
+L 122.132058 61.673871 
+" style="fill: none; stroke: #2563eb; stroke-linecap: round"/>
+   </g>
+   <g id="text_1">
+    <text style="font-size: 9px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="81.6" y="27.3" transform="rotate(-0 81.6 27.3)">specular (glass, sonar on a wall)</text>
+   </g>
+  </g>
+  <g id="axes_2">
+   <g id="line2d_2">
+    <path d="M 163.2 125.34 
+L 304.8 125.34 
+" clip-path="url(#p14bdcdd362)" style="fill: none; stroke: #0f172a; stroke-width: 2; stroke-linecap: square"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 192.548035 56.253391 
+Q 212.759157 89.938595 232.395055 122.665092 
+" style="fill: none; stroke: #dc2626; stroke-linecap: round"/>
+    <path d="M 232.052058 118.206129 
+L 232.395055 122.665092 
+L 228.622086 120.264112 
+" style="fill: none; stroke: #dc2626; stroke-linecap: round"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 235.878426 124.656309 
+Q 250.761135 119.239446 264.803359 114.128494 
+" style="fill: none; stroke: #2563eb; stroke-width: 0.8; stroke-linecap: round"/>
+    <path d="M 260.360548 113.61719 
+L 264.803359 114.128494 
+L 261.728628 117.37596 
+" style="fill: none; stroke: #2563eb; stroke-width: 0.8; stroke-linecap: round"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 235.414936 123.925064 
+Q 250.726646 108.613354 265.405901 93.934099 
+" style="fill: none; stroke: #2563eb; stroke-width: 0.8; stroke-linecap: round"/>
+    <path d="M 261.16326 95.348313 
+L 265.405901 93.934099 
+L 263.991687 98.17674 
+" style="fill: none; stroke: #2563eb; stroke-width: 0.8; stroke-linecap: round"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 234.684217 123.46013 
+Q 243.357835 99.62956 251.725541 76.639476 
+" style="fill: none; stroke: #2563eb; stroke-width: 0.8; stroke-linecap: round"/>
+    <path d="M 248.478075 79.714207 
+L 251.725541 76.639476 
+L 252.236846 81.082287 
+" style="fill: none; stroke: #2563eb; stroke-width: 0.8; stroke-linecap: round"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 234 123.338379 
+Q 234 97.017981 234 71.59201 
+" style="fill: none; stroke: #2563eb; stroke-width: 0.8; stroke-linecap: round"/>
+    <path d="M 232 75.59201 
+L 234 71.59201 
+L 236 75.59201 
+" style="fill: none; stroke: #2563eb; stroke-width: 0.8; stroke-linecap: round"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 233.315783 123.46013 
+Q 224.642165 99.62956 216.274459 76.639476 
+" style="fill: none; stroke: #2563eb; stroke-width: 0.8; stroke-linecap: round"/>
+    <path d="M 215.763154 81.082287 
+L 216.274459 76.639476 
+L 219.521925 79.714207 
+" style="fill: none; stroke: #2563eb; stroke-width: 0.8; stroke-linecap: round"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 232.585064 123.925064 
+Q 217.273354 108.613354 202.594099 93.934099 
+" style="fill: none; stroke: #2563eb; stroke-width: 0.8; stroke-linecap: round"/>
+    <path d="M 204.008313 98.17674 
+L 202.594099 93.934099 
+L 206.83674 95.348313 
+" style="fill: none; stroke: #2563eb; stroke-width: 0.8; stroke-linecap: round"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 232.121574 124.656309 
+Q 217.238865 119.239446 203.196641 114.128494 
+" style="fill: none; stroke: #2563eb; stroke-width: 0.8; stroke-linecap: round"/>
+    <path d="M 206.271372 117.37596 
+L 203.196641 114.128494 
+L 207.639452 113.61719 
+" style="fill: none; stroke: #2563eb; stroke-width: 0.8; stroke-linecap: round"/>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 9px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="234" y="27.3" transform="rotate(-0 234 27.3)">diffuse (paper, paint)</text>
+   </g>
+  </g>
+  <g id="axes_3">
+   <g id="line2d_3">
+    <path d="M 329.76 132.42 
+L 443.04 89.94 
+" clip-path="url(#p834e6e5a96)" style="fill: none; stroke: #0f172a; stroke-width: 2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_4">
+    <path d="M 386.4 43.92 
+" clip-path="url(#p834e6e5a96)" style="fill: none; stroke: #0f172a; stroke-width: 1.5; stroke-linecap: square"/>
+    <defs>
+     <path id="m9804b8a62f" d="M -3 3 
+L 3 3 
+L 3 -3 
+L -3 -3 
+z
+" style="stroke: #0f172a; stroke-linejoin: miter"/>
+    </defs>
+    <g clip-path="url(#p834e6e5a96)">
+     <use xlink:href="#m9804b8a62f" x="386.4" y="43.92" style="fill: #0f172a; stroke: #0f172a; stroke-linejoin: miter"/>
+    </g>
+   </g>
+   <g id="patch_12">
+    <path d="M 386.4 49.462917 
+Q 386.4 79.321344 386.4 108.061736 
+" style="fill: none; stroke: #dc2626; stroke-linecap: round"/>
+    <path d="M 388.4 104.061736 
+L 386.4 108.061736 
+L 384.4 104.061736 
+" style="fill: none; stroke: #dc2626; stroke-linecap: round"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 384.938324 109.815769 
+Q 359.848793 86.398873 335.576606 63.744833 
+" style="fill: none; stroke: #2563eb; stroke-linecap: round"/>
+    <path d="M 337.136191 67.936216 
+L 335.576606 63.744833 
+L 339.865464 65.011995 
+" style="fill: none; stroke: #2563eb; stroke-linecap: round"/>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 9px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="386.4" y="27.3" transform="rotate(-0 386.4 27.3)">angled specular: echo misses</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p133d5cc119">
+   <rect x="10.8" y="33.3" width="141.6" height="106.2"/>
+  </clipPath>
+  <clipPath id="p14bdcdd362">
+   <rect x="163.2" y="33.3" width="141.6" height="106.2"/>
+  </clipPath>
+  <clipPath id="p834e6e5a96">
+   <rect x="315.6" y="33.3" width="141.6" height="106.2"/>
+  </clipPath>
+ </defs>
+</svg>
