@@ -1875,7 +1875,7 @@ Grouped by job. The section number tells you where the full story lives.
 | :--- | :--- |
 | Time a pulse | `time_pulse_us(Pin(13, Pin.IN), 1, 30000)` |
 | Elapsed µs safely | `time.ticks_diff(time.ticks_us(), t0)` |
-| Servo angle | `PWM(Pin(15)).freq(50)`; `duty_ns((500 + deg*2000//180)*1000)` |
+| Servo angle | `s = PWM(Pin(15)); s.freq(50); s.duty_ns((500 + deg*2000//180)*1000)` |
 | I²C scan | `I2C(0, sda=Pin(4), scl=Pin(5)).scan()` |
 | ADC volts | `ADC(26).read_u16() * 3.3 / 65535` |
 | Pin interrupt | `pin.irq(handler, Pin.IRQ_RISING \| Pin.IRQ_FALLING)` |
