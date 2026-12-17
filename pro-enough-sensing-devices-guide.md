@@ -1450,7 +1450,7 @@ flowchart LR
 | VL53L1X SDA / SCL | GP4 / GP5 | I2C0 |
 | DS18B20 data | GP16, with 4.7 kΩ to 3V3 | Mount it in free air, not on the board |
 
-For an Arduino Uno, use pins 9 (servo), 7 (TRIG), 6 (ECHO, no divider needed at 5 V), 4 (DS18B20) and the board's SDA/SCL pins; check that your VL53L1X breakout accepts 5 V on VIN (most popular ones do).
+For an Arduino Uno, use pins 9 (servo), 7 (TRIG), 6 (ECHO, no divider needed at 5 V), 4 (DS18B20, with its 4.7 kΩ pull-up to 5 V) and the board's SDA/SCL pins. Check that your VL53L1X breakout has **both** a 5 V-capable regulator on VIN **and** onboard I²C level shifters on SDA/SCL (Pololu and Adafruit boards do; 3.3 V-only breakouts like SparkFun Qwiic or bare 2.8 V modules need a 3.3 V supply and an I²C level shifter, because the VL53L1X's absolute maximum pin voltage is 3.5 V, and leave XSHUT unconnected unless level-shifted).
 
 **Mechanics:** mount both sensors on a small plate on the servo horn, facing the same way, as close together as you can, at the servo's axis. Keep the laser sensor's cover window clean and flush. Put the whole thing at about table height, pointing across the room, and remember the laser is Class 1 and the sonar is silent to you but not to your dog.
 
