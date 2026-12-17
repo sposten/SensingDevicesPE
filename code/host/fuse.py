@@ -71,7 +71,7 @@ def main():
     colors = {"agree": "#16a34a", "laser only": "#dc2626",
               "sonar nearer": "#7c3aed", "sonar only": "#2563eb",
               "sonar farther (echo deflected)": "#f59e0b"}
-    fig, ax = plt.subplots(figsize=(6.5, 4.6))
+    fig, ax = plt.subplots(figsize=(6.5, 4.9))
     if walls:
         for x1, y1, x2, y2, _ in walls:
             ax.plot([x1, x2], [y1, y2], color="#94a3b8", lw=3, alpha=0.6)
@@ -92,7 +92,8 @@ def main():
     ax.set_aspect("equal")
     ax.set_xlabel("x (mm)")
     ax.set_ylabel("y (mm)")
-    ax.legend(loc="lower left", fontsize=8)
+    ax.legend(loc="lower center", bbox_to_anchor=(0.5, 1.02), ncol=2,
+              frameon=False, fontsize=8)
     fig.tight_layout()
     fig.savefig(args.out)
     for k, v in sorted(counts.items()):

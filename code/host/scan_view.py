@@ -47,7 +47,7 @@ def to_xy(angle_deg, dist_mm):
 
 
 def plot_sweep(sweep, out, walls=None):
-    fig, ax = plt.subplots(figsize=(6.5, 4.6))
+    fig, ax = plt.subplots(figsize=(6.5, 4.8))
     if walls:
         for x1, y1, x2, y2, mat in walls:
             ax.plot([x1, x2], [y1, y2], color="#94a3b8", lw=3, alpha=0.6,
@@ -63,7 +63,8 @@ def plot_sweep(sweep, out, walls=None):
     ax.set_aspect("equal")
     ax.set_xlabel("x (mm)")
     ax.set_ylabel("y (mm)")
-    ax.legend(loc="lower left", fontsize=9)
+    ax.legend(loc="lower center", bbox_to_anchor=(0.5, 1.02), ncol=2,
+              frameon=False, fontsize=9)
     fig.tight_layout()
     fig.savefig(out)
     print(f"saved {out}: {len(sweep)} readings")
