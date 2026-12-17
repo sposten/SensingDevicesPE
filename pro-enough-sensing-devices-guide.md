@@ -923,7 +923,7 @@ Every laser product sold legally carries a **class** that tells you how much har
 | 1M | Like Class 1 for the naked eye | Hazardous if viewed through binoculars or a magnifier (wide or diverging beams). | Yes, no optics |
 | 2 | Visible only, ≤ 1 mW | Safe for an accidental glance: the blink and turn-away response (about 0.25 s) protects you. Don't stare. | Yes (default) |
 | 2M | Visible, like Class 2 for the naked eye | Hazardous through optics. | With care |
-| 3R | Visible ≤ 5 mW (5× Class 2) | Low risk, but direct viewing of the beam can injure. US "IIIa". | Only with precautions |
+| 3R | Visible ≤ 5 mW (5× Class 2); invisible up to 5× Class 1 | Low risk, but direct viewing of the beam can injure; invisible 3R gives no blink reflex. US "IIIa" (visible). | Visible only, with precautions |
 | 3B | Up to 500 mW | Direct beam is an eye hazard instantly; diffuse reflections usually safe. | Never built |
 | 4 | Above 500 mW | Direct *and* diffuse reflections hazardous; skin burns; fire. | Never built |
 
@@ -935,10 +935,10 @@ flowchart TD
     B -->|"No label or 'high power'"| X["Don't use it in this guide"]
     B -->|"1 or 1M"| OK1["Use freely; no magnifying optics with 1M"]
     B -->|"2 or 2M"| OK2["Use; beams below eye level, never at people"]
-    B -->|"3R"| C{"Can you follow every 3R precaution?"}
+    B -->|"3R (visible ≤ 5 mW)"| C{"Can you follow every 3R precaution?"}
     C -->|"Yes"| OK3["Use with precautions below"]
     C -->|"No"| X
-    B -->|"3B or 4"| X
+    B -->|"3R (invisible), 3B or 4"| X
 ```
 *Figure 12. Can I use this laser in a project from this guide?*
 
@@ -953,7 +953,7 @@ flowchart TD
 
 #### Extra precautions for Class 3R
 
-Use 3R only when a project truly needs it (a longer outdoor run of your own data link, for example), and then: work in a controlled space where nobody can walk into the beam path; mount the laser so it **can't** point upward or toward a door; add a key or switch you control; enclose the beam path in a tube where practical; and post a sign. If you can't do all of that, use a Class 2 module.
+Use visible Class 3R (≤ 5 mW) only when a project truly needs it (a longer outdoor run of your own data link, for example), and then: work in a controlled space where nobody can walk into the beam path; mount the laser so it **can't** point upward or toward a door; add a key or switch you control; enclose the beam path in a tube where practical; and post a sign. If you can't do all of that, use a Class 2 module.
 
 #### Glasses, meters and pointer lies
 
