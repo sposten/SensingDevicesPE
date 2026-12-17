@@ -19,10 +19,16 @@ def load(args):
         rows = list(sim_scanner.calibration_rows())
     else:
         with open(args.csv) as f:
-            rows = [r for r in f if r.strip() and not r.startswith("#")]
+            rows = [r for r in f if r.strip() and not r.lstrip().startswith("#")]
     data = {}
-    for r in rows:
-        true, tof, echo, temp = r.strip().split(",")
+    for i, r in enumerate(rows):
+        parts = r.strip().split(",")
+        if i == 0:
+            try:
+                int(parts[0])
+            except ValueError:
+                continue                  # skip optional CSV header row
+        true, tof, echo, temp = parts
         data.setdefault(int(true), []).append((int(tof), int(echo), float(temp)))
     return data
 
@@ -32,13 +38,22 @@ def main():
     p.add_argument("--sim", action="store_true")
     p.add_argument("--csv")
     args = p.parse_args()
+    if not args.sim and not args.csv:
+        p.error("pass either --sim or --csv PATH")
     data = load(args)
 
-    true = np.array(sorted(data), dtype=float)
-    tof = np.array([statistics.median(t for t, _, _ in data[d]) for d in sorted(data)])
-    echo = np.array([statistics.median(e for _, e, _ in data[d]) for d in sorted(data)])
-    temp = statistics.mean(x for d in data for _, _, x in data[d])
-    tof_sd = np.array([statistics.stdev(t for t, _, _ in data[d]) for d in sorted(data)])
+    dists = sorted(data)
+    valid_tof = {d: [t for t, _, _ in data[d] if t >= 0] for d in dists}
+    valid_echo = {d: [e for _, e, _ in data[d] if e >= 0] for d in dists}
+    dists = [d for d in dists if valid_tof[d] and valid_echo[d]]
+    if len(dists) < 2:
+        p.error("need valid laser and sonar readings at two or more distances")
+    true = np.array(dists, dtype=float)
+    tof = np.array([statistics.median(valid_tof[d]) for d in dists])
+    echo = np.array([statistics.median(valid_echo[d]) for d in dists])
+    temp = statistics.mean(x for d in dists for _, _, x in data[d])
+    tof_sd = np.array([statistics.stdev(valid_tof[d]) if len(valid_tof[d]) > 1 else 0.0
+                       for d in dists])
 
     # Laser: tof = gain * true + offset   ->   true = (tof - offset) / gain
     gain, offset = np.polyfit(true, tof, 1)
