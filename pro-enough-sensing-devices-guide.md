@@ -440,19 +440,21 @@ Currents are tiny: microamps. A microcontroller can't measure current, only volt
 
 #### The transimpedance amplifier (TIA)
 
-The simplest current-to-voltage converter is a resistor: $V = I R$. But a big resistor straight across a photodiode makes a slow, nonlinear receiver. The professional answer is the **transimpedance amplifier**: an op-amp with the photodiode on its inverting input and a feedback resistor $R_f$. The op-amp holds the photodiode at a constant voltage (so it stays fast and linear) and outputs:
+The simplest current-to-voltage converter is a resistor: $V = I R$. But a big resistor straight across a photodiode makes a slow, nonlinear receiver. The professional answer is the **transimpedance amplifier**: an op-amp with its non-inverting (+) input tied to GND, the photodiode's **cathode** on its inverting (−) input and **anode** to GND, and a feedback resistor $R_f$. Light pulls photocurrent $I_p$ out of the (−) node through the photodiode to GND, so the op-amp drives its output positive to supply that current through $R_f$—holding the photodiode near 0 V (so it stays fast and linear) and outputting:
 
 $$
 V_{\text{out}} = I_p\,R_f
 $$
 
+(If you wire the photodiode backwards on a single-supply op-amp like the MCP6002, it tries to swing negative and stays pinned at 0 V.)
+
 ```mermaid
 flowchart LR
-    L["Laser light"] --> PD["Photodiode"]
-    PD -->|"current Ip"| IN["Op-amp (-) input"]
+    L["Laser light"] --> PD["Photodiode (cathode to -, anode to GND)"]
+    IN["Op-amp (-) input (with + to GND)"] -->|"Ip pulled out"| PD
     IN --> OA["MCP6002"]
-    OA --> O["Vout = Ip × Rf"]
-    O -->|"Rf in parallel with Cf"| IN
+    OA --> O["Vout = +Ip × Rf"]
+    O -->|"Ip through Rf || Cf"| IN
     O --> ADC["Pico ADC or comparator"]
 ```
 *Figure 5. Transimpedance amplifier: the feedback resistor sets volts per amp, the small capacitor keeps it stable.*
