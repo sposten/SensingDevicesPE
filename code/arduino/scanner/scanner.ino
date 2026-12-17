@@ -26,7 +26,7 @@ long echoMicros() {
 }
 
 int tofMillimetres() {
-  int mm = tof.read();
+  int mm = tof.readSingle();                   // fresh reading after servo settles
   if (tof.timeoutOccurred() || tof.ranging_data.range_status != VL53L1X::RangeValid)
     return -1;
   return mm;
@@ -45,8 +45,7 @@ void setup() {
     while (true) {}
   }
   tof.setDistanceMode(VL53L1X::Long);
-  tof.setMeasurementTimingBudget(50000);       // 50 ms per reading
-  tof.startContinuous(50);
+  tof.setMeasurementTimingBudget(50000);       // 50 ms per single-shot reading
   temps.begin();
 }
 
