@@ -41,13 +41,18 @@ def spectra():
                 alpha=0.25, edgecolor=c)
         a1.text((np.log10(lo) + np.log10(hi)) / 2, 0, name, ha="center",
                 va="center", fontsize=8 if len(name) < 4 else 9)
-    marks = [(10.525e9, "10 GHz radar"), (24.125e9, "24 GHz radar"),
-             (3e8 / 940e-9, "940 nm ToF"), (3e8 / 10.6e-6, "CO₂ 10.6 µm")]
-    for k, (f, lab) in enumerate(marks):
-        a1.annotate(lab, (np.log10(f), 0.4), (np.log10(f), 0.9 + 0.35 * (k % 2)),
+    marks = [
+        (10.525e9, "10 GHz radar", -1.1, 0.92),
+        (24.125e9, "24 GHz radar", +0.5, 1.28),
+        (3e8 / 10.6e-6, "CO₂ 10.6 µm", -0.3, 1.28),
+        (3e8 / 940e-9, "940 nm ToF", +1.0, 0.92),
+    ]
+    for f, lab, dx, y in marks:
+        x = np.log10(f)
+        a1.annotate(lab, (x, 0.4), (x + dx, y),
                     ha="center", fontsize=8,
                     arrowprops=dict(arrowstyle="-", color=INK, lw=0.8))
-    a1.set_ylim(-0.6, 1.6)
+    a1.set_ylim(-0.6, 1.65)
     a1.set_yticks([])
     a1.set_xlabel("electromagnetic frequency, log₁₀(Hz)")
     ac = [("infrasound", 0.1, 20, GRAY), ("audible", 20, 2e4, GREEN),
@@ -57,13 +62,18 @@ def spectra():
                 alpha=0.25, edgecolor=c)
         a2.text((np.log10(lo) + np.log10(hi)) / 2, 0, name, ha="center",
                 va="center", fontsize=9)
-    marks = [(40e3, "HC-SR04 40 kHz"), (115e3, "echosounder"),
-             (3e6, "medical imaging"), (1e3, "speech")]
-    for k, (f, lab) in enumerate(marks):
-        a2.annotate(lab, (np.log10(f), 0.4), (np.log10(f), 0.9 + 0.35 * (k % 2)),
+    marks = [
+        (1e3, "speech", 0.0, 1.0),
+        (40e3, "HC-SR04 40 kHz", -0.55, 0.92),
+        (115e3, "echosounder", +0.35, 1.28),
+        (3e6, "medical imaging", 0.0, 0.92),
+    ]
+    for f, lab, dx, y in marks:
+        x = np.log10(f)
+        a2.annotate(lab, (x, 0.4), (x + dx, y),
                     ha="center", fontsize=8,
                     arrowprops=dict(arrowstyle="-", color=INK, lw=0.8))
-    a2.set_ylim(-0.6, 1.6)
+    a2.set_ylim(-0.6, 1.65)
     a2.set_yticks([])
     a2.set_xlabel("acoustic frequency, log₁₀(Hz)")
     save(fig, "fig_spectra.svg")
@@ -80,14 +90,16 @@ def hcsr04_timing():
     ax.plot(t, echo + 0.5, color=RED)
     for y, lab in [(4.5, "TRIG (10 µs)"), (2.5, "40 kHz burst (8 cycles)"),
                    (1.0, "ECHO high = round trip")]:
-        ax.text(1420, y, lab, va="center", fontsize=9)
+        ax.text(1430, y, lab, va="center", fontsize=9)
     ax.annotate("", (300, 0.2), (1180, 0.2),
                 arrowprops=dict(arrowstyle="<->", color=RED))
     ax.text(740, -0.1, "t (µs)  →  d = v t / 2", ha="center", va="top", fontsize=9)
     ax.set_xlim(0, 2100)
+    ax.set_xticks([0, 250, 500, 750, 1000, 1250])
+    ax.spines["bottom"].set_bounds(0, 1400)
     ax.set_ylim(-0.6, 5.3)
     ax.set_yticks([])
-    ax.set_xlabel("time (µs, not to scale: a real burst is 200 µs)")
+    ax.set_xlabel("time (µs; 10 µs TRIG, 200 µs burst, ~15 cm echo)")
     ax.spines["left"].set_visible(False)
     save(fig, "fig_hcsr04_timing.svg")
 
@@ -144,11 +156,11 @@ def filtering():
     x = true + rng.normal(0, 25, n.size)
     spikes = rng.choice(n.size, 8, replace=False)
     x[spikes] = rng.choice([0, 3000], 8)
-    ma = np.convolve(x, np.ones(9) / 9, mode="same")
+    ma = np.convolve(x, np.ones(9) / 9, mode="valid")
     med = signal.medfilt(x, 9)
     fig, ax = plt.subplots(figsize=(6.5, 3.0))
     ax.plot(n, x, ".", color=GRAY, ms=3, label="raw readings")
-    ax.plot(n, ma, color=RED, label="moving average (9)")
+    ax.plot(n[4:-4], ma, color=RED, label="moving average (9)")
     ax.plot(n, med, color=GREEN, lw=2, label="median (9)")
     ax.plot(n, true, color=INK, lw=0.8, ls=":", label="true distance")
     ax.set_ylim(500, 1500)
@@ -190,11 +202,12 @@ def gaussian_beam():
     ax.plot(z, z * lam / (np.pi * w0) * 1e3, color=INK, ls=":", lw=1)
     ax.plot(z, -z * lam / (np.pi * w0) * 1e3, color=INK, ls=":", lw=1)
     ax.axvspan(-zr, zr, color=BLUE, alpha=0.08)
-    ax.text(0, 1.6, "Rayleigh range ±z_R", ha="center", fontsize=9, color=BLUE)
-    ax.annotate("waist w₀", (0, 0.5), (0.9, 0.2), fontsize=9,
+    ax.text(0, 1.7, r"Rayleigh range $\pm z_R$", ha="center", fontsize=9, color=BLUE)
+    ax.annotate("waist w₀", (0, 0.5), (1.35, 0.0), va="center", fontsize=9,
                 arrowprops=dict(arrowstyle="->", color=INK))
-    ax.text(3.0 * zr, 2.3, "far field: half-angle θ = λ/(π w₀)", ha="center",
+    ax.text(2.15 * zr, 2.25, "far field: half-angle θ = λ/(π w₀)", ha="center",
             fontsize=9)
+    ax.set_ylim(-2.3, 2.65)
     ax.set_xlabel("distance along beam z (m)")
     ax.set_ylabel("beam radius w (mm)")
     save(fig, "fig_gaussian_beam.svg")
@@ -209,12 +222,12 @@ def fmcw():
     fig, ax = plt.subplots(figsize=(6.5, 2.8))
     ax.plot(t, tx, color=BLUE, label="transmitted")
     ax.plot(t, rx, color=RED, ls="--", label="received (delayed by τ)")
-    ax.annotate("", (0.6, 0.6), (0.6, 0.6 - tau), arrowprops=dict(arrowstyle="<->",
+    ax.annotate("", (0.65, 0.65), (0.65, 0.65 - tau), arrowprops=dict(arrowstyle="<->",
                 color=INK))
-    ax.text(0.63, 0.52, "beat f_b = (B/T) τ", fontsize=9)
-    ax.annotate("", (0.45, 0.47), (0.6, 0.47), arrowprops=dict(arrowstyle="<->",
+    ax.text(0.68, 0.56, r"beat $f_b = (B/T)\,\tau$", fontsize=9)
+    ax.annotate("", (0.35, 0.35), (0.50, 0.35), arrowprops=dict(arrowstyle="<->",
                 color=INK))
-    ax.text(0.4, 0.38, "τ", fontsize=10)
+    ax.text(0.32, 0.39, "τ", ha="right", va="bottom", fontsize=10)
     ax.set_xlabel("time (sweep periods)")
     ax.set_ylabel("frequency (fraction of B)")
     ax.legend(fontsize=8, frameon=False, loc="upper right")
