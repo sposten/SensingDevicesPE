@@ -71,7 +71,7 @@ Your retina is the most vulnerable tissue in your body to light, because the eye
 
 #### Radio
 
-- **Radar modules are used exactly as sold.** Don't modify transmit power, antennas or frequency. They're legal to operate because they meet low-power, license-free rules (Part 15 of the FCC rules in the US; similar rules elsewhere). Modifying them can make them illegal and can interfere with other services.
+- **Radar modules are used unmodified, and only in bands allowed where you live.** Don't modify transmit power, antennas or frequency—doing so can break radio laws and interfere with other services. In the US, low-power modules operate in FCC Part 15 bands (with personal home-built prototypes covered under 47 CFR § 15.23), but cheap bare boards rarely carry their own FCC ID or European CE/ETSI approval, and allowed frequencies vary by country (Section 32).
 
 #### People and privacy
 
@@ -1403,7 +1403,7 @@ The same emit-and-listen chain powers a crowd of other sensors. Here are the one
 
 Small motion-sensor modules at 10.525 GHz (the HB100 family) and 24 GHz (the CDM324 family) transmit a few milliwatts and mix the echo with their own signal, outputting the **Doppler tone** directly. The rule from Section 5 gives about **70 Hz per m/s** at 10.525 GHz and **161 Hz per m/s** at 24.125 GHz. The tone is only microvolts to millivolts, so add an op-amp gain stage (Section 10) of a few hundred to a few thousand, sample it at a few kHz, and use the FFT (Section 16) to read speed. Cheaper "microwave motion switch" boards just give a digital output when something moves.
 
-These modules are legal to use without a license because they meet low-power rules (FCC Part 15 in the US, similar rules elsewhere) **as manufactured**. Don't modify antennas, add amplifiers or change frequencies. And motion sensing goes through walls and doors at these frequencies: point them at your own space, not your neighbour's.
+In the US, 10.525 GHz and 24.125 GHz fall inside FCC Part 15 field-disturbance bands (47 CFR § 15.245), but bare hobby boards like the HB100 and CDM324 usually lack their own FCC modular certification (FCC ID). Personal home-built bench prototypes (up to five units, not sold) fall under the US home-built rule (47 CFR § 15.23) provided you use good engineering practice and cause no harmful interference; outside the US—including parts of Europe under ETSI/RED—10.525 GHz is not universally license-free, so check your local band rules before powering a module on. Never modify antennas, add amplifiers or change frequencies. And motion sensing goes through walls and doors at these frequencies: point them at your own space, not your neighbour's.
 
 #### Structured light and depth cameras
 
