@@ -1903,14 +1903,14 @@ Grouped by job. The section number tells you where the full story lives.
 ## Appendix B: The "Pro Enough" Glossary
 
 ### A
-- **A-scan:** A plot of echo strength against time (or range) for a single ping.
-- **ADC (Analog-to-Digital Converter):** Circuit that measures a voltage and outputs a number.
-- **Active stereo:** Depth sensing with two cameras plus a projected pattern so blank surfaces have texture.
-- **Aliasing:** A frequency above Nyquist appearing as a false lower frequency after sampling.
-- **AMCW (Amplitude-Modulated Continuous Wave):** Ranging by the phase shift of a brightness modulation; also "phase-shift" ranging.
-- **Ambiguity range:** The distance after which a phase-shift rangefinder's readings repeat.
 - **Acoustic impedance (Z):** Density times speed of sound; mismatches cause reflection.
+- **Active stereo:** Depth sensing with two cameras plus a projected pattern so blank surfaces have texture.
+- **ADC (Analog-to-Digital Converter):** Circuit that measures a voltage and outputs a number.
+- **Aliasing:** A frequency above Nyquist appearing as a false lower frequency after sampling.
+- **Ambiguity range:** The distance after which a phase-shift rangefinder's readings repeat.
+- **AMCW (Amplitude-Modulated Continuous Wave):** Ranging by the phase shift of a brightness modulation; also "phase-shift" ranging.
 - **Arduino:** Family of microcontroller boards and the C++ environment that programs them.
+- **A-scan:** A plot of echo strength against time (or range) for a single ping.
 - **Attenuation:** Loss of wave strength with distance from spreading, absorption and scattering.
 
 ### B
@@ -2021,8 +2021,8 @@ Grouped by job. The section number tells you where the full story lives.
 - **LSB (Least Significant Bit):** One ADC step.
 
 ### M
-- **Matched filter:** Correlation with the transmitted pulse; best linear detector in noise.
 - **M² (beam quality factor):** How much a real beam diverges compared to an ideal Gaussian.
+- **Matched filter:** Correlation with the transmitted pulse; best linear detector in noise.
 - **MCP6002:** Low-voltage rail-to-rail dual op-amp.
 - **Median filter:** Takes the middle of the last few values; rejects spikes.
 - **MEMS (Micro-Electro-Mechanical Systems):** Tiny machines on chips, such as scanning mirrors.
@@ -2048,8 +2048,8 @@ Grouped by job. The section number tells you where the full story lives.
 - **Output coupler:** Partly transparent laser mirror that lets the beam out.
 
 ### P
-- **Phased array:** Array steered electronically by timing or phase.
 - **Phase (φ):** Position within a wave's cycle.
+- **Phased array:** Array steered electronically by timing or phase.
 - **Photodiode:** Diode that turns light into current.
 - **Pico / Pico 2:** Raspberry Pi microcontroller boards (RP2040 / RP2350).
 - **Piezoelectric:** Material that flexes with voltage and makes voltage when flexed.
