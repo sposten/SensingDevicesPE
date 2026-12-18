@@ -1281,7 +1281,7 @@ $$
 v \approx 331.3 + 0.606\,T\ \ \text{m/s}
 $$
 
-Humidity adds a fraction of a percent. **Worked example:** code that assumes 343 m/s (20 °C) running in a 30 °C room, where $v \approx 349.5$ m/s, measures a wall truly at 3.000 m as
+Humidity adds a fraction of a percent. **Worked example:** code that assumes the 20 °C formula value ($v \approx 343.4$ m/s) running in a 30 °C room, where $v \approx 349.5$ m/s, measures a wall truly at 3.000 m as
 
 $$
 d_{\text{read}} = 3.000 \times \frac{343.4}{349.5} \approx 2.948\ \text{m}
